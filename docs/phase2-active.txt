@@ -1,0 +1,40 @@
+19:25:31
+[["http", 24, 63], ["http", 19, 57], ["ssh", 13, 17], ["ftp", 18, 38], ["tcp", 8, 8], ["udp", 3, 0]]
+spectre-central 0.24% 20.26MiB / 96MiB
+spectre-traffic 17.48% 34.83MiB / 96MiB
+spectre-http 0.23% 20.33MiB / 96MiB
+spectre-ssh 0.00% 20.13MiB / 96MiB
+spectre-ftp 0.00% 20.26MiB / 96MiB
+spectre-tcp 0.00% 19.59MiB / 96MiB
+spectre-udp 0.00% 19.42MiB / 96MiB
+19:25:33
+[["http", 24, 63], ["http", 19, 57], ["ssh", 13, 17], ["ftp", 18, 38], ["tcp", 8, 8], ["udp", 3, 0]]
+[["http", 24, 63], ["http", 19, 57], ["ssh", 13, 17], ["ftp", 18, 38], ["tcp", 8, 8], ["udp", 3, 0]]
+spectre-central 0.41% 20.21MiB / 96MiB
+spectre-traffic 21.81% 19.21MiB / 96MiB
+spectre-http 0.21% 20.32MiB / 96MiB
+spectre-ssh 0.10% 20.37MiB / 96MiB
+spectre-ftp 0.08% 20.74MiB / 96MiB
+spectre-tcp 0.10% 20.08MiB / 96MiB
+spectre-udp 0.12% 19.36MiB / 96MiB
+19:25:35
+[["http", 24, 63], ["http", 19, 57], ["ssh", 13, 17], ["ftp", 18, 38], ["tcp", 8, 8], ["udp", 3, 0]]
+spectre-central 3.24% 20.66MiB / 96MiB
+spectre-traffic 7.88% 27.8MiB / 96MiB
+spectre-http 0.23% 19.92MiB / 96MiB
+spectre-ssh 0.12% 20.03MiB / 96MiB
+spectre-ftp 0.12% 20.28MiB / 96MiB
+spectre-tcp 0.11% 19.94MiB / 96MiB
+spectre-udp 0.15% 19.58MiB / 96MiB
+19:25:37
+[["http", 24, 63], ["http", 19, 57], ["ssh", 13, 17], ["ftp", 18, 38], ["tcp", 8, 8], ["udp", 3, 0]]
+[["http", 24, 63], ["http", 19, 57], ["ssh", 13, 17], ["ftp", 18, 38], ["tcp", 8, 8], ["udp", 3, 0]]
+spectre-central 0.37% 19.94MiB / 96MiB
+spectre-traffic 20.80% 19.35MiB / 96MiB
+spectre-http 0.15% 19.86MiB / 96MiB
+spectre-ssh 2.66% 20.59MiB / 96MiB
+spectre-ftp 0.10% 19.56MiB / 96MiB
+spectre-tcp 2.93% 20.42MiB / 96MiB
+spectre-udp 3.09% 20.73MiB / 96MiB
+[["http", 24, 63], ["http", 19, 57], ["ssh", 13, 17], ["ftp", 18, 38], ["tcp", 8, 8], ["udp", 3, 0]]
+[["http", 24, 63], ["http", 19, 57], ["ssh", 13, 17], ["ftp", 18, 38], ["tcp", 8, 8], ["udp", 3, 0]]

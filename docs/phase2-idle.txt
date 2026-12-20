@@ -1,0 +1,262 @@
+....................                                                     [100%]
+20 passed in 4.14s
+....                                                                     [100%]
+4 passed in 21.41s
+19:24:17
+spectre-http 0.00% 19.3MiB / 96MiB
+spectre-tcp 2.74% 20.5MiB / 96MiB
+spectre-udp 0.07% 19.54MiB / 96MiB
+spectre-ssh 2.62% 21.09MiB / 96MiB
+spectre-ftp 0.00% 19.82MiB / 96MiB
+spectre-central 0.23% 19.84MiB / 96MiB
+spectre-traffic 0.00% 19.51MiB / 96MiB
+19:24:19
+spectre-http 0.09% 20.43MiB / 96MiB
+spectre-tcp 0.00% 20.38MiB / 96MiB
+spectre-udp 0.00% 20.11MiB / 96MiB
+spectre-ssh 0.00% 20.5MiB / 96MiB
+spectre-ftp 0.00% 19.96MiB / 96MiB
+spectre-central 0.29% 19.95MiB / 96MiB
+spectre-traffic 0.00% 18.45MiB / 96MiB
+19:24:21
+spectre-http 0.09% 20.31MiB / 96MiB
+spectre-tcp 0.00% 20.37MiB / 96MiB
+spectre-udp 0.00% 19.87MiB / 96MiB
+spectre-ssh 0.00% 20.49MiB / 96MiB
+spectre-ftp 0.00% 20.2MiB / 96MiB
+spectre-central 0.23% 20.42MiB / 96MiB
+spectre-traffic 0.00% 18.21MiB / 96MiB
+19:24:23
+spectre-http 0.10% 20.29MiB / 96MiB
+spectre-tcp 0.00% 20.37MiB / 96MiB
+spectre-udp 0.00% 19.86MiB / 96MiB
+spectre-ssh 0.00% 20.49MiB / 96MiB
+spectre-ftp 0.00% 20.2MiB / 96MiB
+spectre-central 0.24% 20.39MiB / 96MiB
+spectre-traffic 0.00% 18.21MiB / 96MiB
+19:24:25
+spectre-http 0.06% 20.29MiB / 96MiB
+spectre-tcp 0.00% 19.94MiB / 96MiB
+spectre-udp 0.00% 19.62MiB / 96MiB
+spectre-ssh 0.00% 20.29MiB / 96MiB
+spectre-ftp 0.00% 19.96MiB / 96MiB
+spectre-central 3.04% 20.84MiB / 96MiB
+spectre-traffic 0.00% 19.33MiB / 96MiB
+19:24:27
+spectre-http 0.09% 19.7MiB / 96MiB
+spectre-tcp 2.48% 20.52MiB / 96MiB
+spectre-udp 2.61% 20.1MiB / 96MiB
+spectre-ssh 2.60% 20.67MiB / 96MiB
+spectre-ftp 0.00% 19.83MiB / 96MiB
+spectre-central 0.23% 20.56MiB / 96MiB
+spectre-traffic 0.00% 19.3MiB / 96MiB
+19:24:29
+spectre-http 0.07% 20.72MiB / 96MiB
+spectre-tcp 0.00% 20.49MiB / 96MiB
+spectre-udp 0.00% 20.34MiB / 96MiB
+spectre-ssh 0.00% 20.15MiB / 96MiB
+spectre-ftp 0.00% 20.48MiB / 96MiB
+spectre-central 0.28% 20.08MiB / 96MiB
+spectre-traffic 0.00% 18.61MiB / 96MiB
+19:24:31
+spectre-http 0.06% 20.59MiB / 96MiB
+spectre-tcp 0.00% 20.3MiB / 96MiB
+spectre-udp 0.00% 20.11MiB / 96MiB
+spectre-ssh 0.00% 20.15MiB / 96MiB
+spectre-ftp 0.00% 20.57MiB / 96MiB
+spectre-central 0.22% 20.93MiB / 96MiB
+spectre-traffic 0.00% 18.38MiB / 96MiB
+19:24:33
+spectre-http 0.06% 20.59MiB / 96MiB
+spectre-tcp 0.00% 20.55MiB / 96MiB
+spectre-udp 0.00% 20.1MiB / 96MiB
+spectre-ssh 0.00% 20.14MiB / 96MiB
+spectre-ftp 0.00% 20.52MiB / 96MiB
+spectre-central 0.26% 20.89MiB / 96MiB
+spectre-traffic 0.00% 18.38MiB / 96MiB
+19:24:35
+spectre-http 0.06% 20.46MiB / 96MiB
+spectre-tcp 0.00% 20.22MiB / 96MiB
+spectre-udp 0.00% 19.69MiB / 96MiB
+spectre-ssh 0.00% 20.12MiB / 96MiB
+spectre-ftp 0.00% 20.34MiB / 96MiB
+spectre-central 2.99% 20.36MiB / 96MiB
+spectre-traffic 0.00% 19.28MiB / 96MiB
+19:24:37
+spectre-http 0.11% 19.68MiB / 96MiB
+spectre-tcp 2.65% 20.63MiB / 96MiB
+spectre-udp 2.66% 20.62MiB / 96MiB
+spectre-ssh 2.71% 20.68MiB / 96MiB
+spectre-ftp 1.05% 24.58MiB / 96MiB
+spectre-central 0.29% 19.69MiB / 96MiB
+spectre-traffic 0.00% 18.7MiB / 96MiB
+19:24:39
+spectre-http 0.06% 20.64MiB / 96MiB
+spectre-tcp 0.00% 20.2MiB / 96MiB
+spectre-udp 0.00% 20.06MiB / 96MiB
+spectre-ssh 0.00% 20.09MiB / 96MiB
+spectre-ftp 0.00% 20.21MiB / 96MiB
+spectre-central 0.22% 20.13MiB / 96MiB
+spectre-traffic 0.00% 18.3MiB / 96MiB
+19:24:41
+spectre-http 0.07% 20.06MiB / 96MiB
+spectre-tcp 0.00% 20.45MiB / 96MiB
+spectre-udp 0.00% 20.31MiB / 96MiB
+spectre-ssh 0.00% 20.09MiB / 96MiB
+spectre-ftp 0.00% 20.21MiB / 96MiB
+spectre-central 0.24% 20.1MiB / 96MiB
+spectre-traffic 0.00% 18.3MiB / 96MiB
+19:24:43
+spectre-http 0.06% 20.06MiB / 96MiB
+spectre-tcp 0.00% 20.45MiB / 96MiB
+spectre-udp 0.00% 20.3MiB / 96MiB
+spectre-ssh 0.00% 20.09MiB / 96MiB
+spectre-ftp 0.00% 20.21MiB / 96MiB
+spectre-central 0.25% 20.07MiB / 96MiB
+spectre-traffic 0.00% 18.3MiB / 96MiB
+19:24:45
+spectre-http 0.08% 19.94MiB / 96MiB
+spectre-tcp 0.00% 19.92MiB / 96MiB
+spectre-udp 0.00% 20.28MiB / 96MiB
+spectre-ssh 0.00% 19.83MiB / 96MiB
+spectre-ftp 0.00% 19.97MiB / 96MiB
+spectre-central 2.90% 20.73MiB / 96MiB
+spectre-traffic 0.00% 19.02MiB / 96MiB
+19:24:47
+spectre-http 0.10% 19.72MiB / 96MiB
+spectre-tcp 2.54% 20.31MiB / 96MiB
+spectre-udp 2.60% 19.83MiB / 96MiB
+spectre-ssh 2.58% 20.52MiB / 96MiB
+spectre-ftp 2.79% 20.93MiB / 96MiB
+spectre-central 0.24% 19.84MiB / 96MiB
+spectre-traffic 0.00% 18.89MiB / 96MiB
+19:24:49
+spectre-http 0.09% 20.59MiB / 96MiB
+spectre-tcp 0.00% 20.55MiB / 96MiB
+spectre-udp 0.11% 20.05MiB / 96MiB
+spectre-ssh 0.00% 20.04MiB / 96MiB
+spectre-ftp 0.00% 20.13MiB / 96MiB
+spectre-central 0.29% 19.86MiB / 96MiB
+spectre-traffic 0.00% 18.8MiB / 96MiB
+19:24:51
+spectre-http 0.00% 20.4MiB / 96MiB
+spectre-tcp 0.00% 20.54MiB / 96MiB
+spectre-udp 0.06% 20.04MiB / 96MiB
+spectre-ssh 0.00% 20.03MiB / 96MiB
+spectre-ftp 0.00% 20.12MiB / 96MiB
+spectre-central 0.29% 20.32MiB / 96MiB
+spectre-traffic 0.00% 18.57MiB / 96MiB
+19:24:53
+spectre-http 0.00% 20.4MiB / 96MiB
+spectre-tcp 0.00% 20.54MiB / 96MiB
+spectre-udp 0.06% 20.04MiB / 96MiB
+spectre-ssh 0.00% 20.03MiB / 96MiB
+spectre-ftp 0.00% 20.12MiB / 96MiB
+spectre-central 0.26% 20.29MiB / 96MiB
+spectre-traffic 0.00% 18.57MiB / 96MiB
+19:24:55
+spectre-http 0.00% 20.38MiB / 96MiB
+spectre-tcp 0.00% 20.54MiB / 96MiB
+spectre-udp 0.07% 19.61MiB / 96MiB
+spectre-ssh 0.00% 20.02MiB / 96MiB
+spectre-ftp 0.00% 19.62MiB / 96MiB
+spectre-central 3.10% 20.73MiB / 96MiB
+spectre-traffic 0.00% 19.21MiB / 96MiB
+19:24:57
+spectre-http 0.00% 19.47MiB / 96MiB
+spectre-tcp 2.59% 20.61MiB / 96MiB
+spectre-udp 2.79% 20.31MiB / 96MiB
+spectre-ssh 2.79% 20.55MiB / 96MiB
+spectre-ftp 2.66% 20.77MiB / 96MiB
+spectre-central 0.27% 19.36MiB / 96MiB
+spectre-traffic 0.00% 18.27MiB / 96MiB
+19:24:59
+spectre-http 0.00% 20.42MiB / 96MiB
+spectre-tcp 0.00% 20.49MiB / 96MiB
+spectre-udp 0.10% 20.07MiB / 96MiB
+spectre-ssh 0.00% 20.34MiB / 96MiB
+spectre-ftp 0.00% 20.64MiB / 96MiB
+spectre-central 0.23% 19.92MiB / 96MiB
+spectre-traffic 0.00% 17.79MiB / 96MiB
+19:25:01
+spectre-http 0.00% 20.4MiB / 96MiB
+spectre-tcp 0.06% 20.48MiB / 96MiB
+spectre-udp 0.07% 20.07MiB / 96MiB
+spectre-ssh 0.00% 20.34MiB / 96MiB
+spectre-ftp 0.00% 20.64MiB / 96MiB
+spectre-central 0.28% 20.14MiB / 96MiB
+spectre-traffic 0.00% 17.79MiB / 96MiB
+19:25:03
+spectre-http 0.00% 20.4MiB / 96MiB
+spectre-tcp 0.08% 20.73MiB / 96MiB
+spectre-udp 0.09% 20.07MiB / 96MiB
+spectre-ssh 0.00% 20.22MiB / 96MiB
+spectre-ftp 0.00% 20.88MiB / 96MiB
+spectre-central 0.31% 20.11MiB / 96MiB
+spectre-traffic 0.00% 17.79MiB / 96MiB
+19:25:05
+spectre-http 0.00% 20.05MiB / 96MiB
+spectre-tcp 0.07% 20.03MiB / 96MiB
+spectre-udp 0.08% 19.74MiB / 96MiB
+spectre-ssh 0.00% 19.71MiB / 96MiB
+spectre-ftp 0.00% 20.63MiB / 96MiB
+spectre-central 3.23% 20.17MiB / 96MiB
+spectre-traffic 0.00% 19.1MiB / 96MiB
+19:25:07
+spectre-http 0.00% 19.85MiB / 96MiB
+spectre-tcp 2.78% 20.65MiB / 96MiB
+spectre-udp 2.84% 20.09MiB / 96MiB
+spectre-ssh 3.14% 20.54MiB / 96MiB
+spectre-ftp 2.75% 20.59MiB / 96MiB
+spectre-central 0.26% 20.07MiB / 96MiB
+spectre-traffic 0.00% 19.03MiB / 96MiB
+19:25:09
+spectre-http 0.00% 20.9MiB / 96MiB
+spectre-tcp 0.06% 20.58MiB / 96MiB
+spectre-udp 0.06% 20.33MiB / 96MiB
+spectre-ssh 0.00% 20.46MiB / 96MiB
+spectre-ftp 0.00% 20.2MiB / 96MiB
+spectre-central 0.29% 20.54MiB / 96MiB
+spectre-traffic 0.00% 18.33MiB / 96MiB
+19:25:11
+spectre-http 0.00% 20.95MiB / 96MiB
+spectre-tcp 0.07% 20.58MiB / 96MiB
+spectre-udp 0.09% 20.33MiB / 96MiB
+spectre-ssh 0.00% 20.46MiB / 96MiB
+spectre-ftp 0.00% 20.2MiB / 96MiB
+spectre-central 0.26% 20.34MiB / 96MiB
+spectre-traffic 0.00% 18.26MiB / 96MiB
+19:25:13
+spectre-http 0.00% 20.94MiB / 96MiB
+spectre-tcp 0.07% 20.57MiB / 96MiB
+spectre-udp 0.06% 20.32MiB / 96MiB
+spectre-ssh 0.00% 20.45MiB / 96MiB
+spectre-ftp 0.00% 20.2MiB / 96MiB
+spectre-central 0.25% 20.3MiB / 96MiB
+spectre-traffic 0.00% 18.26MiB / 96MiB
+19:25:15
+spectre-http 0.00% 20.91MiB / 96MiB
+spectre-tcp 0.07% 19.86MiB / 96MiB
+spectre-udp 0.09% 19.87MiB / 96MiB
+spectre-ssh 0.00% 20.13MiB / 96MiB
+spectre-ftp 0.00% 20.14MiB / 96MiB
+spectre-central 3.10% 20.38MiB / 96MiB
+spectre-traffic 0.00% 19.55MiB / 96MiB
+19:25:17
+spectre-http 0.00% 19.76MiB / 96MiB
+spectre-tcp 2.73% 20.71MiB / 96MiB
+spectre-udp 2.77% 20.66MiB / 96MiB
+spectre-ssh 2.54% 20.16MiB / 96MiB
+spectre-ftp 2.83% 20.45MiB / 96MiB
+spectre-central 0.30% 19.85MiB / 96MiB
+spectre-traffic 0.00% 18.45MiB / 96MiB
+19:25:19
+spectre-http 0.00% 20.64MiB / 96MiB
+spectre-tcp 0.09% 20.28MiB / 96MiB
+spectre-udp 0.12% 20.13MiB / 96MiB
+spectre-ssh 0.00% 20.11MiB / 96MiB
+spectre-ftp 0.00% 20.54MiB / 96MiB
+spectre-central 0.28% 20.52MiB / 96MiB
+spectre-traffic 0.00% 18.05MiB / 96MiB
+[{"Start":"2026-12-20T13:54:36.165981079Z","End":"2026-12-20T13:54:36.201718158Z","ExitCode":0,"Output":""},{"Start":"2026-12-20T13:54:46.202652625Z","End":"2026-12-20T13:54:46.2388903Z","ExitCode":0,"Output":""},{"Start":"2026-12-20T13:54:56.240063697Z","End":"2026-12-20T13:54:56.274803125Z","ExitCode":0,"Output":""},{"Start":"2026-12-20T13:55:06.275887433Z","End":"2026-12-20T13:55:06.320449825Z","ExitCode":0,"Output":""},{"Start":"2026-12-20T13:55:16.321719377Z","End":"2026-12-20T13:55:16.355677942Z","ExitCode":0,"Output":""}]
+
