@@ -1,6 +1,6 @@
 name: spectre
 x-base: &base
-  image: spectre-local:phase3
+  image: spectre-local:phase4
   pull_policy: never
   networks: [lab]
   mem_limit: 96m
@@ -28,36 +28,37 @@ services:
     build: {context: .., dockerfile: infrastructure/Dockerfile}
     container_name: spectre-central
     command: [central]
+    volumes: ["../datasets/journal:/journal"]
     environment: {OFFLINE: "${OFFLINE:-6}"}
   http:
     <<: *base
     container_name: spectre-http
     command: [node, http]
-    environment: {EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${HTTP_ID:-http}", HEARTBEAT: "${HEARTBEAT:-2}"}
+    environment: {CACHE_TTL: "${CACHE_TTL:-60}", CACHE_COUNT: "${CACHE_COUNT:-128}", CACHE_BYTES: "${CACHE_BYTES:-524288}", EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${HTTP_ID:-http}", HEARTBEAT: "${HEARTBEAT:-2}"}
     depends_on: {central: {condition: service_healthy}}
   ssh:
     <<: *base
     container_name: spectre-ssh
     command: [node, ssh]
-    environment: {EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${SSH_ID:-ssh}", HEARTBEAT: "${HEARTBEAT:-2}"}
+    environment: {CACHE_TTL: "${CACHE_TTL:-60}", CACHE_COUNT: "${CACHE_COUNT:-128}", CACHE_BYTES: "${CACHE_BYTES:-524288}", EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${SSH_ID:-ssh}", HEARTBEAT: "${HEARTBEAT:-2}"}
     depends_on: {central: {condition: service_healthy}}
   ftp:
     <<: *base
     container_name: spectre-ftp
     command: [node, ftp]
-    environment: {EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${FTP_ID:-ftp}", HEARTBEAT: "${HEARTBEAT:-2}"}
+    environment: {CACHE_TTL: "${CACHE_TTL:-60}", CACHE_COUNT: "${CACHE_COUNT:-128}", CACHE_BYTES: "${CACHE_BYTES:-524288}", EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${FTP_ID:-ftp}", HEARTBEAT: "${HEARTBEAT:-2}"}
     depends_on: {central: {condition: service_healthy}}
   tcp:
     <<: *base
     container_name: spectre-tcp
     command: [node, tcp]
-    environment: {EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${TCP_ID:-tcp}", HEARTBEAT: "${HEARTBEAT:-2}"}
+    environment: {CACHE_TTL: "${CACHE_TTL:-60}", CACHE_COUNT: "${CACHE_COUNT:-128}", CACHE_BYTES: "${CACHE_BYTES:-524288}", EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${TCP_ID:-tcp}", HEARTBEAT: "${HEARTBEAT:-2}"}
     depends_on: {central: {condition: service_healthy}}
   udp:
     <<: *base
     container_name: spectre-udp
     command: [node, udp]
-    environment: {EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${UDP_ID:-udp}", HEARTBEAT: "${HEARTBEAT:-2}"}
+    environment: {CACHE_TTL: "${CACHE_TTL:-60}", CACHE_COUNT: "${CACHE_COUNT:-128}", CACHE_BYTES: "${CACHE_BYTES:-524288}", EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${UDP_ID:-udp}", HEARTBEAT: "${HEARTBEAT:-2}"}
     depends_on: {central: {condition: service_healthy}}
   traffic:
     <<: *base

@@ -9,6 +9,7 @@ import time
 import uuid
 
 from .audit import audit
+from .scope import scope
 from .config import schedule
 from .ground_truth import correlate
 from .store import Sink, digest, lines, read, save, verify
@@ -90,31 +91,34 @@ def execute(c):
     save(path,info)
     resources = []
     proc = None
+    owner = scope(state,run_id,limit=c["max_bytes"])
+    journal = None
     try:
         cmd("docker","exec","spectre-traffic","python","-c","import pathlib; pathlib.Path('/tmp/cancel').unlink(missing_ok=True)")
         save(d/"schedule.json",plan)
+        journal = owner.__enter__()
         start = state()
-        sink = Sink(d,c["max_bytes"],[e["event_id"] for e in snapshot()])
+        sink = Sink(d,c["max_bytes"],[])
         with (d/"execution_log.jsonl").open("wb") as log, ThreadPoolExecutor(1) as pool:
             proc = subprocess.Popen(["docker","exec","spectre-traffic","python","-u","-m",
                                      "traffic_generator.runner",json.dumps(c)],stdout=log)
             while proc.poll() is None:
                 future = pool.submit(samples)
-                sink.ingest(snapshot())
+                # Central commits directly to the scoped journal.
                 sample = future.result()
                 resources.append(sample)
                 current = state()
                 diff = delta(start,current)
                 if (current["online"] != 5 or diff["reconnects"] or diff["dropped"]
                         or any(cpu > 33 or mem > 80 for cpu,mem in sample["nodes"].values())
-                        or diff["events"]-len(sink.seen) > 40):
+                        or current["adaptive"]["storage_error"] or current["adaptive"]["scope"] != run_id):
                     raise RuntimeError("resource or collection guard")
             if proc.returncode:
                 raise RuntimeError("runner failed")
         time.sleep(c["cooldown"])
         for _ in range(5):
-            sink.ingest(snapshot())
             end = state()
+            sink.ingest(lines(journal))
             metrics = delta(start,end)
             if metrics["events"] == len(sink.seen) and not any(n["stats"]["buffered"] for n in end["nodes"].values()):
                 break
@@ -145,6 +149,8 @@ def execute(c):
             proc.wait(timeout=12)
         raise
     finally:
+        if journal is not None:
+            owner.__exit__(None,None,None)
         save(d/"resource_metrics.json", resources)
         info.update(ended=time.time(), checksums={p.name:digest(p) for p in d.iterdir() if p != path})
         for key, file in (("interactions","execution_log.jsonl"),("observations","observations.jsonl")):
