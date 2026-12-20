@@ -1,0 +1,7 @@
+# Boundaries for future feature use
+
+Raw observations and ground truth belong in separate restricted files. Neither is a feature matrix. traffic_generator.ground_truth.features validates the event and emits only a fixed end-of-session projection. It excludes absolute clocks, source and destination addresses, experiment and scenario identifiers, random seed, session and event IDs, node and service identity, generator details and cumulative node counters. Earlier decision points raise an error. See FEATURE_GROUPS.md for timing. No prefix observations have been reconstructed.
+
+Protocol fields and byte sizes can reveal service identity indirectly. UDP gaps can include effects from a previous scenario. The invalid family is defined by a validation failure, so validity, error reason, response, length and protocol fields may be direct shortcuts. Do not use these as independent evidence of detection ability. The other three intended timing behaviours often have identical per-session content. Fixed paths, banners and command sets have limited diversity.
+
+Inspect service_family in the aggregate summary. Complete blocks visit each service for each constituent. A truncated final block and small samples can still correlate service with family. A repeated seed reproduces the plan and must not be treated as independent random evidence. Any future evaluation should separate runs and related schedules before analysis and define observation cutoffs prospectively. No classification or feature-value claims are made here.
