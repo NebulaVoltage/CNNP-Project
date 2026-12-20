@@ -18,7 +18,9 @@ The integration suite includes a smoke experiment. Run experiments sequentially.
 
 Each new directory has a random suffix. Files are never reused. Inspect experiment_manifest.json for the exact configuration, seed, software versions, host Unix start/end times, Git HEAD, counts, anomalies and SHA-256 of companion files. HEAD describes the checkout, not uncommitted changes or a cryptographic attestation of the image. schedule.json records the plan. execution_log.jsonl receives one flushed line per finished interaction. ground_truth.jsonl adds intended semantics and association results. resource_metrics.json contains Docker CPU percentages and MiB by container. telemetry_metrics.json contains central counter deltas. correlation_report.json records unmatched IDs, ambiguity, duplicate detections and reconciliation discrepancies. Successful verification checks hashes, counts, uniqueness and matched ID coverage. The validate operation reports incomplete runs separately. Summary analysis excludes them.
 
-## Persistent storage
+## Persistent storage in Phase 3 (historical)
+
+Phase 4 replaces window polling with the [scoped journal](PERSISTENCE_AND_RECOVERY.md).
 
 The host polls central's atomic export during execution in parallel with Docker stats. It excludes pre-existing IDs and appends unseen compact rows to observations.jsonl with unbuffered writes on D:. No shared writable mount. Repeated identical snapshots are expected. A repeated ID in a single snapshot or conflicting content counts as a duplicate. The configured byte cap applies to observations. Other files are bounded by 500 interactions and the duration ceiling. Errors fail the run. Unbuffered writes provide immediate OS visibility but no power-loss durability guarantee.
 

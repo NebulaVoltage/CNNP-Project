@@ -1,4 +1,10 @@
-# SPECTRE · Phase 3
+# SPECTRE · Phase 4
+
+[Engineering report](docs/PHASE_04_REPORT.md) · [Adaptive transport](docs/ADAPTIVE_TELEMETRY.md) · [Benchmarks](docs/TRANSPORT_BENCHMARKS.md)
+
+From PowerShell run `./scripts/lab.ps1 start`, then `./scripts/lab.ps1 adaptive-smoke`. Review the checks before running `./scripts/lab.ps1 adaptive-matrix`. The matrix runs 32 sequential trials. Use a separate terminal for `./scripts/lab.ps1 monitor`. Keep other tests and experiments stopped during measurement. The default mode after each trial is A. Read the [journal and recovery guide](docs/PERSISTENCE_AND_RECOVERY.md) before handling private data.
+
+## Earlier experiments
 
 Counterfactual Information-Gain-Driven Adaptive Telemetry Scheduling for Distributed Honeypot Networks  
 Computer Networks and Network Programming (CNNP)

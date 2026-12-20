@@ -1,5 +1,7 @@
 # Telemetry v1
 
+Phase 4 adds [compact tuples and selective subtransactions](FEATURE_ACQUISITION_PROTOCOL.md). Scoped event acknowledgements now follow journal fsync.
+
 Each stream carries repeated frames. Bytes 0–3 are an unsigned big-endian body length N (1 through 65536). Read exactly N further bytes as UTF-8 JSON. Whitespace counts toward N. No delimiter, BOM or padding. The reader rejects duplicate keys, nonfinite numbers, extra envelope fields and invalid lengths. EOF mid-frame closes the session.
 
 Example body

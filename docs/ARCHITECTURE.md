@@ -1,5 +1,7 @@
 # Architecture
 
+Phase 4 adds [negotiated selection, packing and batching](ADAPTIVE_TELEMETRY.md) and a [durable journal](PERSISTENCE_AND_RECOVERY.md). The following topology describes the original full-event path. The 256-record window now serves live inspection only.
+
 ```text
 PowerShell -> Compose exec -> central /tmp/state.json
                                ^
