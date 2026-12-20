@@ -12,7 +12,7 @@
     "tcp",
     "udp"
   ],
-  "duration": 62.5,
+  "duration": 63,
   "max_requests": 125,
   "concurrency": 3,
   "rate": 5,
