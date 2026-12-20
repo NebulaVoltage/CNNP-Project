@@ -37,6 +37,7 @@ async def transmit(stop, service, listener):
     queue = listener.queue
     mode = "A"
     scope = None
+    in_flight = None
     cache = Cache(int(os.getenv("CACHE_COUNT","128")),int(os.getenv("CACHE_BYTES","524288")),
                   float(os.getenv("CACHE_TTL","60")))
     node = os.environ["NODE_ID"]
@@ -64,6 +65,14 @@ async def transmit(stop, service, listener):
                 payload = dict(service=service, stats=listener.snapshot())
                 count = 0
                 if kind == "EVENT":
+                    if in_flight is not None and in_flight != (scope,mode):
+                        # Never replay an abandoned selective transaction as a full event.
+                        log("scope_changed_drop",node=node)
+                        queue.dropped += 1
+                        queue.ack()
+                        in_flight = None
+                        continue
+                    in_flight = (scope,mode)
                     if mode=="C" and len(queue.items)<8:
                         await pause(stop,1.4)
                     count = min(len(queue.items),8 if mode=="C" else 1)
@@ -113,6 +122,8 @@ async def transmit(stop, service, listener):
                 if not count:
                     scope = reply["payload"].get("scope")
                     mode = reply["payload"].get("mode","A")
+                if count:
+                    in_flight = None
                 for _ in range(count):
                     queue.ack()
             await send(writer, message("DISCONNECT", node, seq))

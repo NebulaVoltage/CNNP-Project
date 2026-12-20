@@ -65,6 +65,8 @@ class Server:
                 if m["node_id"] != key or m["message_type"] not in ("STATUS", "DISCONNECT", "HEARTBEAT", "EVENT","PACK","BATCH","OBSERVATION_SUMMARY"):
                     raise ValueError("session")
                 kind = m["message_type"]
+                if self.adaptive.mode == "D" and kind in ("EVENT","PACK","BATCH"):
+                    raise ValueError("selective scope")
                 events = []
                 if kind=="EVENT":
                     events = [m["payload"].get("event")]

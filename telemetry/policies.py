@@ -5,7 +5,7 @@ import random
 import statistics
 import time
 
-from .catalogue import GROUPS, catalogue
+from .catalogue import GROUPS
 from .events import require
 
 POLICIES = ("FULL","SUMMARY_ONLY","FIXED_SUBSET","RANDOM_BUDGETED","LOWEST_COST_FIRST")

@@ -95,8 +95,8 @@ class Adaptive:
         self.metrics["summary_payload"] += len(serialize(s))
         view = View({},meta,{g:estimate(lengths,[g]) for g in lengths},
                     self.budget.remaining(owner,key),max(0,now-s["start"]),(),node.state=="ONLINE")
-        groups = self.policy.choose(view)
-        retry = self.attempts.get(key,0)
+        previous = self.attempts.get(key)
+        retry,groups = previous if previous else (0,self.policy.choose(view))
         if retry:
             self.metrics["retry_bytes"] += size
         if self.journal and key in self.journal.keys:
@@ -107,7 +107,7 @@ class Adaptive:
         if groups and retry<2 and self.budget.reserve(token,owner,key,cap):
             record["pending"] = groups
             self.pending[key] = record
-            self.attempts[key] = retry+1
+            self.attempts[key] = (retry+1,groups)
             if len(self.attempts)>1024:
                 self.attempts.popitem(last=False)
             t = time.monotonic()
@@ -118,6 +118,8 @@ class Adaptive:
                 sent = await send(writer,req)
                 self.charge("request",sent,True)
                 spent += sent
+                node.tx += 1
+                node.framed_tx += sent
                 self.metrics["requests"] += 1
                 res,n = await receive(reader,2)
                 spent += n
@@ -135,8 +137,6 @@ class Adaptive:
                 node.rx += 1
                 node.body_rx += n-4
                 node.framed_rx += n
-                node.tx += 1
-                node.framed_tx += sent
                 record.update(acquired=values,acquired_at={g:time.time() for g in values},pending=[])
                 record["unavailable"].extend(p["missing"])
                 if kind=="FEATURE_EXPIRED":

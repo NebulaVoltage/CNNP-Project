@@ -28,7 +28,16 @@ def monitor():
         rows = data.pop("nodes")
         adaptive = data.pop("adaptive", {})
         print("\033[2J\033[H", data)
-        print("TRANSPORT",json.dumps(adaptive,indent=1))
+        c = adaptive.get("counters", {})
+        q = c.get("requests",0)
+        print("MODE",adaptive.get("mode"),"POLICY",adaptive.get("policy"),
+              "SCOPE",adaptive.get("scope"),"DURABLE",adaptive.get("durable"))
+        print(" ".join(f"{k}={c.get(k,0)}" for k in
+                       ("summaries","complete","partial","requests","success","groups","negative_count","failed","bytes")))
+        print("BUDGET",adaptive.get("budget"),"MEAN_RESPONSE_MS",
+              round(c.get("latency_ms",0)/q,3) if q and not c.get("failed") else None)
+        print("CACHE entries/bytes", {k:(v["entries"],v["bytes"]) for k,v in adaptive.get("cache",{}).items()
+                                      if "entries" in v and "bytes" in v})
         print("ID SERVICE IP STATE AGE(s) RX TX BODY_RX FRAME_RX FRAME_TX RECONNECTS")
         for key, row in sorted(rows.items()):
             print(key, *(row[k] for k in "service ip state age rx tx body_rx framed_rx framed_tx reconnects".split()))

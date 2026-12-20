@@ -30,10 +30,6 @@ def state():
     return json.loads(central("state.json"))
 
 
-def snapshot():
-    return [json.loads(x) for x in central("events.jsonl").splitlines()]
-
-
 def samples():
     raw = cmd("docker","stats","--no-stream","--format","{{.Name}} {{.CPUPerc}} {{.MemUsage}}",*NAMES)
     values = {}
