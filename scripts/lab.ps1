@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('start','stop','logs','health','monitor','status','unit','integration','restart','diagnostics','check','export','measure','smoke','standard','extended','runstatus','cancel','list','validate','stats')]
+    [ValidateSet('start','stop','logs','health','monitor','status','unit','integration','restart','diagnostics','check','export','measure','smoke','standard','extended','runstatus','cancel','list','validate','stats','adaptive-smoke','adaptive-matrix')]
     [string]$Action='health',
     [ValidateSet('http','ssh','ftp','tcp','udp')]
     [string]$Node='http',
@@ -35,6 +35,8 @@ try {
             if ($Seed -ge 0) { $options += $Seed }
             py -3.11 -m traffic_generator.experiment $operation @options
         }
+        adaptive-smoke { py -3.11 -m traffic_generator.phase04 smoke }
+        adaptive-matrix { py -3.11 -m traffic_generator.phase04 matrix }
         stats { py -3.11 -m traffic_generator.analysis }
         measure { py -3.11 scripts/measure.py }
         check { Invoke-LabCompose exec -T traffic python check.py }
