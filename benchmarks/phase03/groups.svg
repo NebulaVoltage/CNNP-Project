@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="342">
+<rect width="100%" height="100%" fill="#101e30"/>
+<g fill="#e1eef8" font-family="Segoe UI, sans-serif" font-size="16">
+<text x="22" y="36" font-size="21">Mean compact JSON size per group (bytes)</text>
+<text x="22" y="80">connection</text>
+<rect x="190" y="64" width="184.53257457980112" height="20" fill="#52d3bd"/>
+<text x="645" y="80">19.00</text>
+<text x="22" y="122">session</text>
+<rect x="190" y="106" width="234.63890762957965" height="20" fill="#52d3bd"/>
+<text x="645" y="122">24.16</text>
+<text x="22" y="164">temporal</text>
+<rect x="190" y="148" width="164.13056231850047" height="20" fill="#52d3bd"/>
+<text x="645" y="164">16.90</text>
+<text x="22" y="206">protocol</text>
+<rect x="190" y="190" width="150.05411985568037" height="20" fill="#52d3bd"/>
+<text x="645" y="206">15.45</text>
+<text x="22" y="248">resources</text>
+<rect x="190" y="232" width="38.84896306943181" height="20" fill="#52d3bd"/>
+<text x="645" y="248">4.00</text>
+<text x="22" y="290">errors</text>
+<rect x="190" y="274" width="430.0" height="20" fill="#52d3bd"/>
+<text x="645" y="290">44.27</text>
+</g></svg>

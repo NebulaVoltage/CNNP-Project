@@ -1,0 +1,352 @@
+{
+  "runs": [
+    {
+      "profile": "smoke",
+      "seed": 31,
+      "count": 20,
+      "schedule": "fcb04d7766bef2bb7a1d407abad7d52330608567ddc6119f28e50e1ad6659d75",
+      "observations": 20,
+      "span_s": 4.930721998214722,
+      "mean_gap_ms": 259.5116841165643,
+      "median_ms": 0.19149349999999998,
+      "cpu": 3.4825,
+      "mib": 153.3475,
+      "telemetry": 42448
+    },
+    {
+      "profile": "standard",
+      "seed": 31,
+      "count": 125,
+      "schedule": "55620365c07c48829273cc9a858f807cd724989deef05dc77ac362f99a7f452f",
+      "observations": 125,
+      "span_s": 32.4277138710022,
+      "mean_gap_ms": 261.5138215403403,
+      "median_ms": 0.190733,
+      "cpu": 4.457058823529412,
+      "mib": 157.29882352941175,
+      "telemetry": 217812
+    },
+    {
+      "profile": "standard",
+      "seed": 47,
+      "count": 125,
+      "schedule": "8d047fb558ed2047f0af494745acab7db40b94208f2a86dc78e7d20b2a851220",
+      "observations": 125,
+      "span_s": 32.659547090530396,
+      "mean_gap_ms": 263.3834442784709,
+      "median_ms": 0.18637,
+      "cpu": 4.071111111111112,
+      "mib": 156.71444444444444,
+      "telemetry": 220542
+    },
+    {
+      "profile": "standard",
+      "seed": 83,
+      "count": 125,
+      "schedule": "37d62f437197afdfe49ccbb4c53d416d71c6d43b22814d92cdb18d1a94b913c3",
+      "observations": 125,
+      "span_s": 32.73564696311951,
+      "mean_gap_ms": 263.9971529283831,
+      "median_ms": 0.190511,
+      "cpu": 4.9094444444444445,
+      "mib": 156.87277777777777,
+      "telemetry": 220772
+    },
+    {
+      "profile": "standard",
+      "seed": 31,
+      "count": 125,
+      "schedule": "55620365c07c48829273cc9a858f807cd724989deef05dc77ac362f99a7f452f",
+      "observations": 125,
+      "span_s": 32.43086814880371,
+      "mean_gap_ms": 261.53925926454605,
+      "median_ms": 0.194288,
+      "cpu": 5.836666666666667,
+      "mib": 156.64166666666665,
+      "telemetry": 221555
+    },
+    {
+      "profile": "extended",
+      "seed": 31,
+      "count": 250,
+      "schedule": "844a9f965ee0ac37751672c6df0bd1830aea86f061933c4909e0e1bb429a764c",
+      "observations": 250,
+      "span_s": 65.41947102546692,
+      "mean_gap_ms": 262.72879929906395,
+      "median_ms": 0.1874575,
+      "cpu": 2.739705882352941,
+      "mib": 157.91823529411764,
+      "telemetry": 434061
+    },
+    {
+      "profile": "extended",
+      "seed": 47,
+      "count": 250,
+      "schedule": "fccb6dbbfe2792a1e75b62e2c97d144d93481f36b7a05b708a5199a63c9f690f",
+      "observations": 250,
+      "span_s": 65.51527094841003,
+      "mean_gap_ms": 263.1135379454218,
+      "median_ms": 0.1899515,
+      "cpu": 4.278529411764706,
+      "mib": 158.18911764705882,
+      "telemetry": 434191
+    },
+    {
+      "profile": "extended",
+      "seed": 83,
+      "count": 250,
+      "schedule": "d4f9d9f5b8795ceb14c10bd6df9f6f52fffcddc6e9d7b6b4435f8bb107c7eab5",
+      "observations": 250,
+      "span_s": 65.76466917991638,
+      "mean_gap_ms": 264.1151372687405,
+      "median_ms": 0.189829,
+      "cpu": 3.2038235294117645,
+      "mib": 158.25,
+      "telemetry": 434866
+    },
+    {
+      "profile": "extended",
+      "seed": 31,
+      "count": 250,
+      "schedule": "844a9f965ee0ac37751672c6df0bd1830aea86f061933c4909e0e1bb429a764c",
+      "observations": 250,
+      "span_s": 65.42208909988403,
+      "mean_gap_ms": 262.73931365415274,
+      "median_ms": 0.189168,
+      "cpu": 4.045588235294118,
+      "mib": 158.89264705882354,
+      "telemetry": 434350
+    },
+    {
+      "profile": "smoke",
+      "seed": 31,
+      "count": 20,
+      "schedule": "fcb04d7766bef2bb7a1d407abad7d52330608567ddc6119f28e50e1ad6659d75",
+      "observations": 20,
+      "span_s": 4.933383941650391,
+      "mean_gap_ms": 259.65178640265214,
+      "median_ms": 0.17774299999999998,
+      "cpu": 4.1225000000000005,
+      "mib": 157.675,
+      "telemetry": 43539
+    }
+  ],
+  "excluded": {},
+  "services": {
+    "ssh": 308,
+    "http": 308,
+    "tcp": 308,
+    "ftp": 308,
+    "udp": 308
+  },
+  "families": {
+    "bursty": 375,
+    "routine": 380,
+    "invalid": 385,
+    "irregular": 400
+  },
+  "service_family": {
+    "ssh": {
+      "bursty": 75,
+      "routine": 76,
+      "invalid": 77,
+      "irregular": 80
+    },
+    "http": {
+      "bursty": 75,
+      "routine": 76,
+      "invalid": 77,
+      "irregular": 80
+    },
+    "tcp": {
+      "bursty": 75,
+      "routine": 76,
+      "invalid": 77,
+      "irregular": 80
+    },
+    "ftp": {
+      "bursty": 75,
+      "routine": 76,
+      "invalid": 77,
+      "irregular": 80
+    },
+    "udp": {
+      "bursty": 75,
+      "routine": 76,
+      "invalid": 77,
+      "irregular": 80
+    }
+  },
+  "validity": {
+    "True": 1155,
+    "False": 385
+  },
+  "available": {
+    "connection": 1540,
+    "session": 1540,
+    "temporal": 1540,
+    "protocol": 1540,
+    "resources": 0,
+    "errors": 1540
+  },
+  "totals": {
+    "events": 1540,
+    "event_payload": 1063496,
+    "event_body": 1607607,
+    "framing_rx": 10816,
+    "framing_tx": 10816,
+    "control_body": 408749,
+    "ack_bytes": 676964,
+    "framed_rx": 2027172,
+    "framed_tx": 676964,
+    "reconnects": 0,
+    "service_rx": 93568,
+    "service_tx": 34663,
+    "dropped": 0,
+    "total": 2832367,
+    "matched": 1540,
+    "duplicates": 0,
+    "unmatched_events": 0,
+    "interactions": 1540
+  },
+  "distributions": {
+    "interarrival_ms": {
+      "n": 1530,
+      "minimum": 190.62209129333496,
+      "median": 259.7029209136963,
+      "mean": 262.9015570372538,
+      "p95": 496.2959289550781,
+      "maximum": 501.41382217407227
+    },
+    "duration_ms": {
+      "n": 1540,
+      "minimum": 0.048333,
+      "median": 0.1895695,
+      "mean": 0.19895452467532468,
+      "p95": 0.376455,
+      "maximum": 0.941821
+    },
+    "ssh_ms": {
+      "n": 308,
+      "minimum": 0.135547,
+      "median": 0.20258500000000002,
+      "mean": 0.22810012987012987,
+      "p95": 0.408218,
+      "maximum": 0.941821
+    },
+    "bytes_received": {
+      "n": 1540,
+      "minimum": 3,
+      "median": 12.0,
+      "mean": 60.75844155844156,
+      "p95": 20,
+      "maximum": 1025
+    },
+    "bytes_transmitted": {
+      "n": 1540,
+      "minimum": 0,
+      "median": 17.0,
+      "mean": 22.508441558441557,
+      "p95": 63,
+      "maximum": 66
+    },
+    "connection_bytes": {
+      "n": 1540,
+      "minimum": 19,
+      "median": 19.0,
+      "mean": 19,
+      "p95": 19,
+      "maximum": 19
+    },
+    "session_bytes": {
+      "n": 1540,
+      "minimum": 22,
+      "median": 24.0,
+      "mean": 24.15909090909091,
+      "p95": 27,
+      "maximum": 28
+    },
+    "temporal_bytes": {
+      "n": 1540,
+      "minimum": 14,
+      "median": 14.0,
+      "mean": 16.899350649350648,
+      "p95": 24,
+      "maximum": 26
+    },
+    "protocol_bytes": {
+      "n": 1540,
+      "minimum": 2,
+      "median": 19.0,
+      "mean": 15.45,
+      "p95": 29,
+      "maximum": 30
+    },
+    "resources_bytes": {
+      "n": 1540,
+      "minimum": 4,
+      "median": 4.0,
+      "mean": 4,
+      "p95": 4,
+      "maximum": 4
+    },
+    "errors_bytes": {
+      "n": 1540,
+      "minimum": 40,
+      "median": 45.0,
+      "mean": 44.274025974025975,
+      "p95": 46,
+      "maximum": 46
+    },
+    "http_ms": {
+      "n": 308,
+      "minimum": 0.13747,
+      "median": 0.210504,
+      "mean": 0.24291084415584416,
+      "p95": 0.403881,
+      "maximum": 0.667767
+    },
+    "tcp_ms": {
+      "n": 308,
+      "minimum": 0.10237,
+      "median": 0.190367,
+      "mean": 0.2125067792207792,
+      "p95": 0.362601,
+      "maximum": 0.55119
+    },
+    "ftp_ms": {
+      "n": 308,
+      "minimum": 0.148103,
+      "median": 0.21037899999999998,
+      "mean": 0.23921847402597401,
+      "p95": 0.39821,
+      "maximum": 0.642123
+    },
+    "udp_ms": {
+      "n": 308,
+      "minimum": 0.048333,
+      "median": 0.0619295,
+      "mean": 0.0720363961038961,
+      "p95": 0.123807,
+      "maximum": 0.326625
+    },
+    "cpu": {
+      "n": 215,
+      "minimum": 0.2,
+      "median": 1.9,
+      "mean": 3.990697674418605,
+      "p95": 14.950000000000001,
+      "maximum": 18.01
+    },
+    "mib": {
+      "n": 215,
+      "minimum": 138.36,
+      "median": 158.53,
+      "mean": 157.73390697674418,
+      "p95": 160.46,
+      "maximum": 165.04
+    }
+  },
+  "match_rate": 1.0,
+  "missing_rate": 0.0
+}

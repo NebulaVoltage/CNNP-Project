@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="258">
+<rect width="100%" height="100%" fill="#101e30"/>
+<g fill="#e1eef8" font-family="Segoe UI, sans-serif" font-size="16">
+<text x="22" y="36" font-size="21">Matched events by intended behaviour</text>
+<text x="22" y="80">bursty</text>
+<rect x="190" y="64" width="403.125" height="20" fill="#52d3bd"/>
+<text x="645" y="80">375.00</text>
+<text x="22" y="122">routine</text>
+<rect x="190" y="106" width="408.5" height="20" fill="#52d3bd"/>
+<text x="645" y="122">380.00</text>
+<text x="22" y="164">invalid</text>
+<rect x="190" y="148" width="413.875" height="20" fill="#52d3bd"/>
+<text x="645" y="164">385.00</text>
+<text x="22" y="206">irregular</text>
+<rect x="190" y="190" width="430.0" height="20" fill="#52d3bd"/>
+<text x="645" y="206">400.00</text>
+</g></svg>

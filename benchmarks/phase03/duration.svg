@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300">
+<rect width="100%" height="100%" fill="#101e30"/>
+<g fill="#e1eef8" font-family="Segoe UI, sans-serif" font-size="16">
+<text x="22" y="36" font-size="21">Median session duration by service (ms)</text>
+<text x="22" y="80">ssh</text>
+<rect x="190" y="64" width="413.82372781514846" height="20" fill="#52d3bd"/>
+<text x="645" y="80">0.20</text>
+<text x="22" y="122">http</text>
+<rect x="190" y="106" width="430.0" height="20" fill="#52d3bd"/>
+<text x="645" y="122">0.21</text>
+<text x="22" y="164">tcp</text>
+<rect x="190" y="148" width="388.86581727663133" height="20" fill="#52d3bd"/>
+<text x="645" y="164">0.19</text>
+<text x="22" y="206">ftp</text>
+<rect x="190" y="190" width="429.744660434006" height="20" fill="#52d3bd"/>
+<text x="645" y="206">0.21</text>
+<text x="22" y="248">udp</text>
+<rect x="190" y="232" width="126.50441321780107" height="20" fill="#52d3bd"/>
+<text x="645" y="248">0.06</text>
+</g></svg>
