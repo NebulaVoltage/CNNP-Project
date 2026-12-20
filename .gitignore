@@ -7,3 +7,4 @@ diagnostics/
 
 *.log
 observations.jsonl
+datasets/raw/

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "name": "standard",
+  "seed": 31,
+  "families": [
+    "mixed"
+  ],
+  "services": [
+    "http",
+    "ssh",
+    "ftp",
+    "tcp",
+    "udp"
+  ],
+  "duration": 62.5,
+  "max_requests": 125,
+  "concurrency": 3,
+  "rate": 5,
+  "jitter_ms": 120,
+  "burst_size": 4,
+  "pause_ms": 300,
+  "session_lines": 3,
+  "warmup": 1,
+  "cooldown": 3,
+  "output": "datasets/raw",
+  "max_bytes": 4194304
+}
