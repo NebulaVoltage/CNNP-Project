@@ -3,7 +3,8 @@ import os
 import pytest
 
 from traffic_generator.experiment import ROOT, main
-from traffic_generator.store import lines, read, verify
+from traffic_generator.audit import audit
+from traffic_generator.store import lines, read
 
 
 @pytest.mark.skipif(os.getenv("SPECTRE_LIVE") != "1", reason="requires isolated lab")
@@ -11,7 +12,7 @@ def test_smoke():
     old = set(ROOT.glob("smoke-*"))
     main("smoke")
     directory, = set(ROOT.glob("smoke-*"))-old
-    manifest = verify(directory)
+    manifest = audit(directory)
     assert manifest["observations"] == manifest["interactions"] == 20
     metrics = read(directory/"telemetry_metrics.json")
     events = lines(directory/"observations.jsonl")

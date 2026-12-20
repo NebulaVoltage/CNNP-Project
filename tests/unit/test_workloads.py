@@ -22,6 +22,29 @@ def test_restrictions(update):
         schedule(CONFIG | update)
 
 
+@pytest.mark.parametrize("profile", ["smoke", "standard", "extended"])
+def test_shipped_profiles(profile):
+    c = read(Path("experiments/configs")/(profile+".json"))
+    assert len(schedule(c)) == c["max_requests"]
+
+
+def test_dispatch_caps(monkeypatch):
+    from traffic_generator import runner
+    starts = []
+    active = set()
+
+    async def observe(item):
+        active.add(item["index"])
+        starts.append((asyncio.get_running_loop().time(), len(active)))
+        await asyncio.sleep(.32)
+        active.remove(item["index"])
+
+    monkeypatch.setattr(runner, "interact", observe)
+    asyncio.run(run(CONFIG | {"warmup":0, "concurrency":1,"max_requests":3}, lambda:False))
+    assert len(starts) == 3 and max(n for _,n in starts) == 1
+    assert min(b[0]-a[0] for a,b in zip(starts,starts[1:])) >= .2
+
+
 def test_plan():
     plan = schedule(CONFIG)
     assert plan == schedule(CONFIG) != schedule(CONFIG | {"seed":47})

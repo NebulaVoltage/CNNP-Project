@@ -8,6 +8,7 @@ import sys
 import time
 import uuid
 
+from .audit import audit
 from .config import schedule
 from .ground_truth import correlate
 from .store import Sink, digest, lines, read, save, verify
@@ -153,7 +154,7 @@ def main(action, seed=None):
         for p in ROOT.glob("*/experiment_manifest.json"):
             m = read(p)
             if action == "validate" and m["status"] == "complete":
-                verify(p.parent)
+                audit(p.parent)
             if action != "status" or m["status"] == "running":
                 print(p.parent.name,m["status"],m.get("interactions"))
     elif action in ("smoke","standard","extended"):

@@ -6,8 +6,9 @@ from pathlib import Path
 import math
 
 from telemetry.events import sizes
+from .audit import audit
 from .experiment import ROOT
-from .store import lines, read, save, verify
+from .store import lines, read, save
 
 OUT = Path("benchmarks/phase03")
 
@@ -51,7 +52,7 @@ def summarize():
         if status != "complete":
             excluded[status] += 1
             continue
-        m = verify(d)
+        m = audit(d)
         events = lines(d/"observations.jsonl")
         truth = lines(d/"ground_truth.jsonl")
         labels = {k:r["family"] for r in truth for k in r["matches"]}
