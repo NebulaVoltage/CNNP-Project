@@ -5,6 +5,8 @@ Computer Networks and Network Programming (CNNP)
 
 Five restricted listeners send full session events to central. The traffic container remains idle until a fixed check or controlled workload runs. CUATS remains an unvalidated hypothesis. See the [Phase 2 report](docs/PHASE_02_REPORT.md), [service contracts](docs/HONEYPOT_SERVICES.md), [schema](docs/EVENT_SCHEMA.md) and [feature timing](docs/FEATURE_GROUPS.md).
 
+[Phase 3 engineering report](docs/PHASE_03_REPORT.md) · [Measured statistics](benchmarks/phase03/summary.json)
+
 ## Controlled experiments
 
 After starting the lab, use `./scripts/lab.ps1 smoke`, then `./scripts/lab.ps1 validate` and `./scripts/lab.ps1 stats`. Ground truth and session observations stay separate under ignored datasets/raw directories. Only aggregate charts and statistics are published for Phase 3.
