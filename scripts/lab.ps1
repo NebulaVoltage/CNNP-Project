@@ -1,8 +1,9 @@
 param(
-    [ValidateSet('start','stop','logs','health','monitor','status','unit','integration','restart','diagnostics','check','export','measure')]
+    [ValidateSet('start','stop','logs','health','monitor','status','unit','integration','restart','diagnostics','check','export','measure','smoke','standard','extended','runstatus','cancel','list','validate','stats')]
     [string]$Action='health',
     [ValidateSet('http','ssh','ftp','tcp','udp')]
-    [string]$Node='http'
+    [string]$Node='http',
+    [int]$Seed=-1
 )
 $ErrorActionPreference='Stop'
 $previousPath=$env:Path
@@ -28,6 +29,13 @@ try {
         health { Invoke-LabCompose ps -a }
         monitor { Invoke-LabCompose exec central python -m telemetry monitor }
         status { Invoke-LabCompose exec -T central python -m telemetry status }
+        { $_ -in 'smoke','standard','extended','runstatus','cancel','list','validate' } {
+            $operation = if ($Action -eq 'runstatus') { 'status' } else { $Action }
+            $options = @()
+            if ($Seed -ge 0) { $options += $Seed }
+            py -3.11 -m traffic_generator.experiment $operation @options
+        }
+        stats { py -3.11 -m traffic_generator.analysis }
         measure { py -3.11 scripts/measure.py }
         check { Invoke-LabCompose exec -T traffic python check.py }
         export { Invoke-LabCompose exec -T central cat /tmp/events.jsonl }
