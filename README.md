@@ -1,9 +1,15 @@
-# SPECTRE · Phase 2
+# SPECTRE · Phase 3
 
 Counterfactual Information-Gain-Driven Adaptive Telemetry Scheduling for Distributed Honeypot Networks  
 Computer Networks and Network Programming (CNNP)
 
-Five restricted listeners send full session events to central. The traffic container remains idle until a fixed check runs. CUATS remains an unvalidated hypothesis. See the [Phase 2 report](docs/PHASE_02_REPORT.md), [service contracts](docs/HONEYPOT_SERVICES.md), [schema](docs/EVENT_SCHEMA.md) and [feature timing](docs/FEATURE_GROUPS.md).
+Five restricted listeners send full session events to central. The traffic container remains idle until a fixed check or controlled workload runs. CUATS remains an unvalidated hypothesis. See the [Phase 2 report](docs/PHASE_02_REPORT.md), [service contracts](docs/HONEYPOT_SERVICES.md), [schema](docs/EVENT_SCHEMA.md) and [feature timing](docs/FEATURE_GROUPS.md).
+
+## Controlled experiments
+
+After starting the lab, use `./scripts/lab.ps1 smoke`, then `./scripts/lab.ps1 validate` and `./scripts/lab.ps1 stats`. Ground truth and session observations stay separate under ignored datasets/raw directories. Only aggregate charts and statistics are published for Phase 3.
+
+Read the [workload engine](docs/WORKLOAD_ENGINE.md), [experimental protocol](docs/EXPERIMENT_PROTOCOL.md), [ground truth](docs/GROUND_TRUTH.md), [leakage safeguards](docs/DATA_LEAKAGE_PREVENTION.md) and [reproduction guide](docs/REPRODUCIBILITY.md). Integration tests now include a real smoke run. Do not overlap them with another experiment.
 
 ## Demonstration
 

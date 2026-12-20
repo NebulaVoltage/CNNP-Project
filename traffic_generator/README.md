@@ -1,3 +1,3 @@
-# Traffic container
+# Controlled workload generation
 
-Idle except for explicit [fixed checks](../scripts/check.py). No scenario generator.
+See [workload engine](../docs/WORKLOAD_ENGINE.md), [operations](../docs/EXPERIMENT_PROTOCOL.md) and [reproduction](../docs/REPRODUCIBILITY.md). Only runner.py initiates workload connections. Launch through scripts/lab.ps1.
