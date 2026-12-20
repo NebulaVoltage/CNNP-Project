@@ -63,10 +63,21 @@ def execute(c):
     net = json.loads(cmd("docker","network","inspect","spectre-network"))[0]
     if not net["Internal"] or {x["Name"] for x in net["Containers"].values()} != set(NAMES):
         raise RuntimeError("unexpected network")
-    for obj in json.loads(cmd("docker","inspect",*NAMES)):
-        if (set(obj["NetworkSettings"]["Networks"]) != {"spectre-network"}
-                or obj["NetworkSettings"]["Ports"] or obj["State"]["Health"]["Status"] != "healthy"):
-            raise RuntimeError("unsafe or unhealthy lab")
+    deadline = time.monotonic()+25
+    while True:
+        pending = []
+        for obj in json.loads(cmd("docker","inspect",*NAMES)):
+            if (set(obj["NetworkSettings"]["Networks"]) != {"spectre-network"}
+                    or obj["NetworkSettings"]["Ports"] or obj["HostConfig"]["Privileged"]
+                    or obj["Config"]["User"] != "10001:10001"):
+                raise RuntimeError("unsafe lab configuration: "+obj["Name"])
+            if obj["State"]["Health"]["Status"] != "healthy" or obj["State"]["Paused"]:
+                pending.append(obj["Name"])
+        if not pending:
+            break
+        if time.monotonic() >= deadline:
+            raise RuntimeError("lab not ready: "+str(pending))
+        time.sleep(1)
     run_id = c["name"]+"-"+uuid.uuid4().hex[:12]
     d = ROOT/run_id
     d.mkdir(parents=True)
