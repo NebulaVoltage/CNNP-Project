@@ -1,6 +1,6 @@
 name: spectre
 x-base: &base
-  image: spectre-local:phase2
+  image: spectre-local:phase3
   pull_policy: never
   networks: [lab]
   mem_limit: 96m
@@ -62,6 +62,7 @@ services:
   traffic:
     <<: *base
     container_name: spectre-traffic
+    hostname: spectre-traffic
     command: [idle]
 networks:
   lab:

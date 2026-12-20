@@ -5,3 +5,5 @@
 !honeypots/common/
 !honeypots/**/*.py
 !scripts/check.py
+!traffic_generator/
+!traffic_generator/*.py
