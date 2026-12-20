@@ -8,3 +8,5 @@ diagnostics/
 *.log
 observations.jsonl
 datasets/raw/
+datasets/journal/
+datasets/phase04/
