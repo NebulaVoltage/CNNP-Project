@@ -36,6 +36,7 @@ async def run(stop, service):
 async def transmit(stop, service, listener):
     queue = listener.queue
     mode = "A"
+    scope = None
     cache = Cache(int(os.getenv("CACHE_COUNT","128")),int(os.getenv("CACHE_BYTES","524288")),
                   float(os.getenv("CACHE_TTL","60")))
     node = os.environ["NODE_ID"]
@@ -64,7 +65,7 @@ async def transmit(stop, service, listener):
                 count = 0
                 if kind == "EVENT":
                     if mode=="C" and len(queue.items)<8:
-                        await pause(stop,.35)
+                        await pause(stop,1.4)
                     count = min(len(queue.items),8 if mode=="C" else 1)
                     events = [queue.items[i][1] for i in range(count)]
                     for e in events:
@@ -85,6 +86,8 @@ async def transmit(stop, service, listener):
                 expected = "SUMMARY_ACK" if mode=="D" and count else kind+"_ACK"
                 if count and mode=="D" and reply["message_type"]=="FEATURE_REQUEST":
                     query = reply["payload"]
+                    if not {"groups","rid","id","reply_to"} == set(query):
+                        raise ValueError("request fields")
                     if (query.get("reply_to")!=request["message_id"] or query.get("id")!=payload["event_id"]
                             or reply["node_id"]!="central" or reply["sequence_number"]!=seq):
                         raise ValueError("request correlation")
@@ -105,7 +108,10 @@ async def transmit(stop, service, listener):
                 else:
                     delay = .5
                 seq += 1
+                if count and scope and not reply["payload"].get("durable"):
+                    raise ValueError("missing durable ack")
                 if not count:
+                    scope = reply["payload"].get("scope")
                     mode = reply["payload"].get("mode","A")
                 for _ in range(count):
                     queue.ack()

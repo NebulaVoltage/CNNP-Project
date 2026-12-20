@@ -90,6 +90,7 @@ class Server:
                         if len(self.events) > 256:
                             self.events.popitem(last=False)
                         node.events += 1
+                        self.adaptive.metrics["complete"] += 1
                         node.group_sizes = sizes(e)
                         self.totals[node.service] += 1
                         self.dirty = True
@@ -97,6 +98,7 @@ class Server:
             log("rejected", reason=type(exc).__name__)
             with suppress(OSError):
                 count = await send(writer, message("ERROR", "central", 0, code="INVALID_OR_TIMEOUT"))
+                self.adaptive.charge("ERROR",count)
                 if node:
                     node.tx += 1
                     node.framed_tx += count

@@ -1,11 +1,9 @@
 """Compact encodings and central selective transactions."""
 from collections import Counter, OrderedDict
-import asyncio
 import json
 from pathlib import Path
 import re
 import time
-import uuid
 
 from .catalogue import GROUPS, catalogue
 from .events import require, serialize
@@ -55,6 +53,8 @@ class Adaptive:
         self.attempts = OrderedDict()
 
     def refresh(self):
+        if self.pending:
+            return
         file = self.root/"active.json"
         self.configure(json.loads(file.read_bytes()) if file.exists() else {})
 
