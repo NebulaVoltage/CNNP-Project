@@ -1,0 +1,7 @@
+**
+!telemetry/
+!telemetry/*.py
+!honeypots/
+!honeypots/common/
+!honeypots/**/*.py
+!scripts/check.py

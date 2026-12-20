@@ -1,0 +1,70 @@
+name: spectre
+x-base: &base
+  image: spectre-local:phase2
+  pull_policy: never
+  networks: [lab]
+  mem_limit: 96m
+  cpus: 0.35
+  pids_limit: 32
+  read_only: true
+  tmpfs: ["/tmp:size=4m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 20s
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "4m", max-file: "2"}
+  healthcheck:
+    test: ["CMD","python","-BS","-c","import os,time,sys;sys.exit(0 if open('/proc/1/cmdline','rb').read().endswith(b'idle\\0') or time.time()-os.stat('/tmp/state.json').st_mtime < max(4,2*float(os.getenv('HEARTBEAT','2'))) else 1)"]
+    interval: 10s
+    timeout: 4s
+    retries: 3
+    start_interval: 2s
+    start_period: 8s
+services:
+  central:
+    <<: *base
+    build: {context: .., dockerfile: infrastructure/Dockerfile}
+    container_name: spectre-central
+    command: [central]
+    environment: {OFFLINE: "${OFFLINE:-6}"}
+  http:
+    <<: *base
+    container_name: spectre-http
+    command: [node, http]
+    environment: {EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${HTTP_ID:-http}", HEARTBEAT: "${HEARTBEAT:-2}"}
+    depends_on: {central: {condition: service_healthy}}
+  ssh:
+    <<: *base
+    container_name: spectre-ssh
+    command: [node, ssh]
+    environment: {EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${SSH_ID:-ssh}", HEARTBEAT: "${HEARTBEAT:-2}"}
+    depends_on: {central: {condition: service_healthy}}
+  ftp:
+    <<: *base
+    container_name: spectre-ftp
+    command: [node, ftp]
+    environment: {EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${FTP_ID:-ftp}", HEARTBEAT: "${HEARTBEAT:-2}"}
+    depends_on: {central: {condition: service_healthy}}
+  tcp:
+    <<: *base
+    container_name: spectre-tcp
+    command: [node, tcp]
+    environment: {EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${TCP_ID:-tcp}", HEARTBEAT: "${HEARTBEAT:-2}"}
+    depends_on: {central: {condition: service_healthy}}
+  udp:
+    <<: *base
+    container_name: spectre-udp
+    command: [node, udp]
+    environment: {EVENT_CAPACITY: "${EVENT_CAPACITY:-128}", NODE_ID: "${UDP_ID:-udp}", HEARTBEAT: "${HEARTBEAT:-2}"}
+    depends_on: {central: {condition: service_healthy}}
+  traffic:
+    <<: *base
+    container_name: spectre-traffic
+    command: [idle]
+networks:
+  lab:
+    name: spectre-network
+    driver: bridge
+    internal: true
