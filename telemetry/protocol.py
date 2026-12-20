@@ -6,7 +6,8 @@ import time
 import uuid
 
 LIMIT = 65536
-TYPES = "REGISTER REGISTER_ACK HEARTBEAT HEARTBEAT_ACK EVENT EVENT_ACK STATUS ERROR DISCONNECT".split()
+COMPACT = "PACK PACK_ACK BATCH BATCH_ACK OBSERVATION_SUMMARY SUMMARY_ACK FEATURE_REQUEST FEATURE_RESPONSE FEATURE_UNAVAILABLE FEATURE_EXPIRED FEATURE_ACK".split()
+TYPES = COMPACT + "REGISTER REGISTER_ACK HEARTBEAT HEARTBEAT_ACK EVENT EVENT_ACK STATUS ERROR DISCONNECT".split()
 FIELDS = "protocol_version message_id message_type node_id sequence_number timestamp payload".split()
 
 
@@ -31,7 +32,8 @@ def validate(m):
 
 def encode(m):
     validate(m)
-    body = json.dumps(m, separators=(",", ":"), allow_nan=False).encode()
+    wire = [m[k] for k in FIELDS] if m["message_type"] in COMPACT else m
+    body = json.dumps(wire, separators=(",", ":"), allow_nan=False).encode()
     if len(body) > LIMIT:
         raise ValueError("size")
     return struct.pack(">I", len(body)) + body
@@ -52,6 +54,10 @@ async def receive(reader, timeout=5):
         body = await reader.readexactly(size)
     try:
         m = json.loads(body.decode(), object_pairs_hook=unique)
+        if isinstance(m,list):
+            if len(m)!=len(FIELDS) or m[2] not in COMPACT:
+                raise ValueError("tuple")
+            m = dict(zip(FIELDS,m))
         validate(m)
         json.dumps(m, allow_nan=False)
     except RecursionError as exc:
